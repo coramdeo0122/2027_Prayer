@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>믿음의 한 줄 기도문 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 눈 오는 겨울밤, 불 켜진 창가처럼 따뜻하고 조용하게
+   IDEA: 눈 내리는 밤, 창문에 불이 켜진 작은 집 — 기도를 보내면 창이 환해짐
+   PICTURE: 크림색 손그림 선으로 그린 집·나무·반짝이, 금빛 보케와 눈송이
+   COLOUR and TYPE: 짙은 벽돌 밤색 + 크림 #fff1bf 글로우 + 금빛 전구 #ffc56b / Jua 둥근 제목 + Noto Sans KR
+   LAYOUT: 휴대폰 한 화면 카드, 상단 진행 막대, 하단 고정 버튼 */
+:root{color-scheme:dark;--bg:#1a110d;--card:rgba(255,236,200,.07);--cardb:rgba(255,236,200,.16);--ink:#fff4dc;--mute:#d6bf9b;
+--line:rgba(255,236,200,.18);--cream:#fff1bf;--gold:#ffc56b;--brick:#4a2418;--deep:#2a1711}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;
+background:radial-gradient(120% 60% at 80% 0%,#5a2c1c 0%,transparent 60%),radial-gradient(90% 50% at 0% 100%,#3d2016 0%,transparent 70%),var(--bg);background-attachment:fixed;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow i{position:absolute;top:-10px;border-radius:50%;background:#fff8e6;animation:fall linear infinite}
+#snow b{position:absolute;border-radius:50%;background:var(--gold);filter:blur(6px);opacity:.25}
+@keyframes fall{to{transform:translate3d(var(--dx),105vh,0)}}
+.app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:16px 16px 0}
+.top{display:flex;align-items:center;gap:12px;height:48px}
+.back{width:44px;height:44px;border:1px solid var(--cardb);border-radius:14px;background:var(--card);color:var(--cream);font-size:22px;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px)}
+.back[hidden]{visibility:hidden;display:grid}
+.bar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--cream);border-radius:8px;box-shadow:0 0 12px var(--gold);transition:width .35s ease}
+.step-n{font-size:13px;color:var(--mute);width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.screen{display:none;flex:1;flex-direction:column;padding:20px 4px 120px;animation:in .4s ease}
+.screen.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1,h2{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;color:var(--cream);text-shadow:0 0 18px rgba(255,197,107,.55);text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:40px;line-height:1.15;margin:4px 0 8px}
+h2{font-size:30px;line-height:1.25;margin:6px 0 6px}
+.sub{color:var(--mute);margin:0 0 22px;font-size:15px}
+.hand{font-family:"Gowun Dodum",sans-serif}
+.hero{position:relative;height:310px;margin:0 -4px 10px}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ln{fill:none;stroke:var(--cream);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(255,197,107,.7))}
+.win{fill:var(--gold);opacity:.35;animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{opacity:.75}}
+.tw{fill:var(--cream);animation:tw 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.tw.b{animation-delay:1.2s}
+@keyframes tw{50%{opacity:.35;transform:scale(.7)}}
+.verse{background:var(--card);border:1px solid var(--cardb);border-radius:20px;padding:16px 18px;font-size:16px;color:var(--mute);backdrop-filter:blur(8px)}
+.verse b{color:var(--cream);font-weight:400}
+label.f{display:block;font-size:14px;font-weight:500;margin:0 0 8px;color:var(--mute)}
+.inp{width:100%;font:500 18px/1.4 "Noto Sans KR",sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--cardb);border-radius:18px;padding:16px 18px;outline:none;transition:border .2s,box-shadow .2s;backdrop-filter:blur(8px)}
+.inp::placeholder{color:rgba(214,191,155,.5)}
+.inp:focus{border-color:var(--cream);box-shadow:0 0 0 4px rgba(255,197,107,.15),0 0 20px rgba(255,197,107,.2)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:12px}
+.hint{font-size:13px;color:var(--mute);margin-top:10px}
+.err{font-size:14px;color:#ff9b85;margin-top:10px;min-height:20px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chip{min-height:64px;border:2px solid var(--cardb);border-radius:18px;background:var(--card);color:var(--ink);font:500 17px "Noto Sans KR",sans-serif;cursor:pointer;padding:12px 14px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:transform .1s,border .2s,background .2s;backdrop-filter:blur(8px)}
+.chip small{color:var(--mute);font-size:13px;font-weight:400;white-space:nowrap}
+.chip:active{transform:scale(.97)}
+.chip.sel{border-color:var(--cream);background:rgba(255,241,191,.16);box-shadow:0 0 18px rgba(255,197,107,.25)}
+.chip.wide{grid-column:1/-1}
+.crumb{display:inline-flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.crumb span{background:rgba(255,241,191,.14);color:var(--cream);font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;border:1px solid var(--cardb)}
+textarea.inp{min-height:180px;resize:none;font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-size:20px;line-height:1.6}
+.count{text-align:right;font-size:13px;color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums}
+.review{background:var(--card);border:1px solid var(--cardb);border-radius:22px;padding:6px 18px;margin:0;backdrop-filter:blur(8px)}
+.review div{padding:14px 0;border-bottom:1px solid var(--line)}
+.review div:last-child{border:0}
+.review dt{font-size:13px;color:var(--mute)}
+.review dd{margin:2px 0 0;font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.review dd.pr{font-family:"Gowun Dodum",sans-serif;font-size:19px;color:var(--cream)}
+.foot{position:fixed;z-index:2;left:0;right:0;bottom:0;padding:16px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%)}
+.foot .in{max-width:448px;margin:0 auto}
+.btn{width:100%;height:58px;border:0;border-radius:18px;background:var(--cream);color:#2a1609;font:400 20px "Jua","Noto Sans KR",sans-serif;cursor:pointer;transition:opacity .2s,transform .1s;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-shadow:0 0 24px rgba(255,197,107,.45)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.3;box-shadow:none;cursor:default}
+button:focus-visible,.inp:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.done{text-align:center;align-items:center;justify-content:center}
+.done .hero{width:100%}
+.done .stamp{display:inline-block;background:var(--gold);color:#2a1609;font-weight:700;font-size:14px;padding:6px 14px;border-radius:99px;margin-bottom:10px}
+.done.lit .win{opacity:1;animation:none}
+.spin{width:22px;height:22px;border:3px solid rgba(42,22,9,.25);border-top-color:#2a1609;border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow i{display:none}}
+@media(min-width:700px){.app{padding-top:40px}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div class="app">
+  <div class="top">
+    <button class="back" id="back" aria-label="이전" hidden>‹</button>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="step-n" id="stepn"></div>
+  </div>
+
+  <section class="screen on" data-s="0">
+    <div class="hero" aria-hidden="true">
+      <svg viewBox="0 0 480 310" preserveAspectRatio="xMidYMid meet">
+        <path class="tw" d="M392 40v34M375 57h34M380 45l24 24M404 45l-24 24" style="stroke:var(--cream);stroke-width:4;stroke-linecap:round"/>
+        <path class="tw b" d="M90 92v22M79 103h22M83 96l14 14M97 96l-14 14" style="stroke:var(--cream);stroke-width:3.5;stroke-linecap:round"/>
+        <path class="tw" d="M420 150v16M412 158h16" style="stroke:var(--cream);stroke-width:3;stroke-linecap:round;animation-delay:.6s"/>
+        <rect class="win" x="208" y="150" width="64" height="62" rx="4"/>
+        <rect class="win" x="236" y="232" width="40" height="54" rx="3" style="animation-delay:1.4s"/>
+        <path class="ln" d="M130 158 L240 64 L350 158"/>
+        <path class="ln" d="M150 140 V288 M330 140 V288"/>
+        <path class="ln" d="M290 98 V58 h26 V122"/>
+        <path class="ln" d="M208 212 V182 a32 32 0 0 1 64 0 V212 Z M240 150 V212 M208 184 H272"/>
+        <path class="ln" d="M236 288 V240 a20 20 0 0 1 40 0 V288"/>
+        <path class="ln" d="M330 42 l14 -20 M346 58 l22 -14 M352 78 l22 -4" style="stroke-width:3.5"/>
+        <path class="ln" d="M92 288 V268 M92 196 l-26 38 h14 l-22 34 h68 l-22 -34 h14 Z"/>
+        <path class="ln" d="M40 292 C140 276 200 298 260 290 S400 280 444 294"/>
+      </svg>
+    </div>
+    <h1>믿음의<br>한 줄 기도문 2026</h1>
+    <p class="sub">하나님과 통하는 청년의 신앙 고백!</p>
+  </section>
+
+  <section class="screen" data-s="1">
+    <h2>이름과 기수를<br>알려주세요</h2>
+    <p class="sub">Please write your name and year of birth</p>
+    <div class="row">
+      <div><label class="f" for="nm">이름</label><input class="inp" id="nm" autocomplete="name" placeholder="김원주" maxlength="20"></div>
+      <div><label class="f" for="yr">기수</label><input class="inp" id="yr" inputmode="numeric" placeholder="92" maxlength="2"></div>
+    </div>
+    <p class="hint">기수는 태어난 해 두 자리예요. 예) 92</p>
+    <p class="err" id="e1"></p>
+  </section>
+
+  <section class="screen" data-s="2">
+    <h2 id="t2">어느 국이세요?</h2>
+    <p class="sub" id="s2">Select CoramDeo department</p>
+    <div class="crumb" id="crumb"></div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="screen" data-s="3">
+    <h2>나의 한 줄 기도문</h2>
+    <p class="sub">Please write down your prayer topics</p>
+    <textarea class="inp" id="pr" aria-label="나의 한 줄 기도문" maxlength="500"></textarea>
+    <div class="count" id="cnt">0자</div>
+  </section>
+
+  <section class="screen" data-s="4">
+    <h2>이대로 보낼까요?</h2>
+    <p class="sub">내용을 누르면 다시 고칠 수 있어요</p>
+    <dl class="review">
+      <div data-go="1"><dt>이름 / 기수</dt><dd id="rv1"></dd></div>
+      <div data-go="2"><dt>국 / 그룹 / 순</dt><dd id="rv2"></dd></div>
+      <div data-go="3"><dt>한 줄 기도문</dt><dd class="pr" id="rv3"></dd></div>
+    </dl>
+    <p class="err" id="e4"></p>
+  </section>
+
+  <section class="screen done" data-s="5">
+    <div class="hero" aria-hidden="true" style="height:280px">
+      <svg viewBox="0 0 480 310" preserveAspectRatio="xMidYMid meet">
+        <path class="tw" d="M392 40v34M375 57h34M380 45l24 24M404 45l-24 24" style="stroke:var(--cream);stroke-width:4;stroke-linecap:round"/>
+        <path class="tw b" d="M90 92v22M79 103h22M83 96l14 14M97 96l-14 14" style="stroke:var(--cream);stroke-width:3.5;stroke-linecap:round"/>
+        <path class="tw" d="M420 150v16M412 158h16" style="stroke:var(--cream);stroke-width:3;stroke-linecap:round;animation-delay:.6s"/>
+        <rect class="win" x="208" y="150" width="64" height="62" rx="4"/>
+        <rect class="win" x="236" y="232" width="40" height="54" rx="3" style="animation-delay:1.4s"/>
+        <path class="ln" d="M130 158 L240 64 L350 158"/>
+        <path class="ln" d="M150 140 V288 M330 140 V288"/>
+        <path class="ln" d="M290 98 V58 h26 V122"/>
+        <path class="ln" d="M208 212 V182 a32 32 0 0 1 64 0 V212 Z M240 150 V212 M208 184 H272"/>
+        <path class="ln" d="M236 288 V240 a20 20 0 0 1 40 0 V288"/>
+        <path class="ln" d="M330 42 l14 -20 M346 58 l22 -14 M352 78 l22 -4" style="stroke-width:3.5"/>
+        <path class="ln" d="M92 288 V268 M92 196 l-26 38 h14 l-22 34 h68 l-22 -34 h14 Z"/>
+        <path class="ln" d="M40 292 C140 276 200 298 260 290 S400 280 444 294"/>
+      </svg>
+    </div>
+    <span class="stamp">기도 전달 완료</span>
+    <h2 id="doneT">기도가 전해졌어요</h2>
+    <p class="sub hand" id="doneP" style="font-size:17px">함께 기도할게요. 아멘!</p>
+  </section>
+
+  <section class="screen done" data-s="6">
+    <h2>마지막 한 번만 눌러주세요</h2>
+    <p class="sub">이 화면에서는 바로 보낼 수 없어서, 적은 내용이 채워진 구글폼을 열어드려요. 열린 화면 맨 아래 <b>제출</b>을 누르면 끝이에요.</p>
+  </section>
+</div>
+
+<div class="foot"><div class="in"><button class="btn" id="next">시작하기</button><a class="btn" id="gf" target="_blank" rel="noopener" style="display:none">구글폼에서 제출하기 ↗</a></div></div>
+
+<script>
+{
+const FORM='1FAIpQLSeixrzUzXLWBxgd7FFaPzKoCLJ9VK7SebhgFOuOw9W8L0-kKg';
+const E={name:'entry.975706098',grp:'entry.999695130',pr:'entry.768906843'};
+const D=[
+['청년1국',[['김지백',['김지백','최성일']],['장지은',['장지은','김세희']],['김상욱',['김상욱','이주하']],['이희종',['이희종','송경희','박자영']],['김성호',['김성호','김미나']],['강병관',['강병관','김설희']]]],
+['청년2국',[['이필용',['이필용','정미금','류슬기']],['최성민',['최성민','이안나','이선경']],['강수현',['강수현','김현정','이정현']],['김현서',['김현서','임수현','김우진']],['유수민',['유수민','김성학','정승기']],['이소정',['이소정','심철환','박은재','김인아']]]],
+['청년3국',[['정의중',['정의중','문혜린','김지원']],['김도희',['김도희','장주은','윤찬식']],['황예권',['황예권','오다은','강라임']],['오평강',['오평강','김가윤','강하울']]]],
+['청년4국',[['박소정',['박소정','최진아','김다혜']],['양희준',['양희준','박소은','김민재']],['이단비',['이단비','김채원','허청']],['김연지',['김연지','김민아','엄예승']],['김은총',['김은총','양은혜','방주안']]]],
+['청년AN국',[['인드라',['인드라','김세은','에스더']],['윤지원',['윤지원','송민선','김다임']],['이지예',['이지예','사이드','하예진']]]]
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={s:0,kuk:null,grp:null,sun:null,val:''};
+let lvl=0;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const nm=$('nm'),yr=$('yr'),pr=$('pr'),next=$('next'),gf=$('gf');
+nm.value=store.get('pp_nm')||'';yr.value=store.get('pp_yr')||'';
+try{const g=JSON.parse(store.get('pp_grp27')||'null');if(g){st.kuk=g.kuk;st.grp=g.grp;st.sun=g.sun;st.val=g.val;lvl=g.lvl}}catch(e){}
+
+function chip(label,sub,sel,cls){return `<button class="chip ${cls||''} ${sel?'sel':''}" data-v="${esc(label)}"><span>${esc(label)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`}
+function renderChips(){
+  const c=$('chips'),cr=$('crumb');
+  if(lvl===0){
+    $('t2').textContent='어느 국이세요?';$('s2').textContent='Select CoramDeo department';cr.innerHTML='';
+    c.innerHTML=D.map(([k,gs])=>chip(k,gs.length+'개 그룹',st.kuk===k)).join('')+chip('신혼부부국','',st.val==='신혼부부국','wide')+chip('기타','',st.val==='기타','wide');
+  }else if(lvl===1){
+    const gs=D.find(d=>d[0]===st.kuk)[1];
+    $('t2').textContent='어느 그룹이세요?';$('s2').textContent='Select your group';
+    cr.innerHTML=`<span>${esc(st.kuk)}</span>`;
+    c.innerHTML=gs.map(([g,ss])=>chip(g+'그룹',ss.length+'개 순',st.grp===g)).join('');
+  }else{
+    const ss=D.find(d=>d[0]===st.kuk)[1].find(g=>g[0]===st.grp)[1];
+    $('t2').textContent='어느 순이세요?';$('s2').textContent='Select your small group';
+    cr.innerHTML=`<span>${esc(st.kuk)}</span><span>${esc(st.grp)}그룹</span>`;
+    c.innerHTML=ss.map(s=>chip(s+'순','',st.sun===s)).join('');
+  }
+}
+$('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;
+  if(lvl===0){
+    if(v==='신혼부부국'||v==='기타'){st.kuk=null;st.grp=null;st.sun=null;st.val=v;saveGrp();go(3);return}
+    st.kuk=v;st.grp=null;st.sun=null;st.val='';lvl=1;
+  }else if(lvl===1){st.grp=v.replace(/그룹$/,'');st.sun=null;st.val='';lvl=2}
+  else{st.sun=v.replace(/순$/,'');st.val=`${st.kuk} ${st.grp}그룹 - ${st.sun}순`;saveGrp();renderChips();setTimeout(()=>go(3),180);return}
+  renderChips();window.scrollTo({top:0});
+});
+function saveGrp(){store.set('pp_grp27',JSON.stringify({kuk:st.kuk,grp:st.grp,sun:st.sun,val:st.val,lvl:st.kuk?2:0}))}
+
+const nameVal=()=>`${nm.value.trim()} / ${yr.value.trim()}`;
+function go(n){
+  st.s=n;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+  $('back').hidden=(n===0||n>=5);
+  $('bar').style.width=(n>=5?100:n*25)+'%';
+  $('stepn').textContent=n>=1&&n<=4?`${Math.min(n,3)}/3`:'';
+  gf.style.display=n===6?'flex':'none';next.style.display=n===6?'none':'flex';
+  next.disabled=false;
+  if(n===0)next.textContent='시작하기';
+  if(n===1){next.textContent='다음';setTimeout(()=>{if(!nm.value)nm.focus()},350)}
+  if(n===2){next.textContent='다음';if(!st.val&&lvl===0)next.disabled=true;else next.disabled=!st.val;renderChips()}
+  if(n===3){next.textContent='다음';upd()}
+  if(n===4){next.textContent='기도 보내기';$('rv1').textContent=nameVal();$('rv2').textContent=st.val;$('rv3').textContent=pr.value.trim();$('e4').textContent=''}
+  if(n===5){next.textContent='처음으로';}
+  window.scrollTo({top:0});
+}
+function upd(){const l=pr.value.trim().length;$('cnt').textContent=l+'자';if(st.s===3)next.disabled=l===0}
+pr.addEventListener('input',()=>{upd();store.set('pp_pr',pr.value)});
+pr.value=store.get('pp_pr')||'';
+yr.addEventListener('input',()=>{yr.value=yr.value.replace(/\D/g,'')});
+
+next.addEventListener('click',async()=>{
+  const s=st.s;
+  if(s===0)return go(1);
+  if(s===1){
+    if(!nm.value.trim()){$('e1').textContent='이름을 적어주세요';nm.focus();return}
+    if(yr.value.trim().length!==2){$('e1').textContent='기수는 숫자 두 자리로 적어주세요 (예: 92)';yr.focus();return}
+    $('e1').textContent='';store.set('pp_nm',nm.value.trim());store.set('pp_yr',yr.value.trim());
+    lvl=st.val?(st.kuk?2:0):0;return go(2);
+  }
+  if(s===2){if(st.val)go(3);return}
+  if(s===3){if(pr.value.trim())go(4);return}
+  if(s===4)return send();
+  if(s===5){pr.value='';store.set('pp_pr','');return go(0)}
+});
+$('back').addEventListener('click',()=>{
+  if(st.s===2&&lvl>0){lvl--;renderChips();next.disabled=!st.val;return}
+  if(st.s===3&&!st.kuk){lvl=0}
+  if(st.s===3&&st.kuk){lvl=2}
+  go(Math.max(0,st.s-1));
+});
+document.querySelectorAll('.review [data-go]').forEach(d=>{d.style.cursor='pointer';d.addEventListener('click',()=>{const g=+d.dataset.go;if(g===2)lvl=0;go(g)})});
+[nm,yr].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();next.click()}}));
+
+function params(){const p=new URLSearchParams();p.append(E.name,nameVal());p.append(E.grp,st.val);p.append(E.pr,pr.value.trim());return p}
+async function send(){
+  next.disabled=true;next.innerHTML='<span class="spin"></span> 보내는 중';
+  try{
+    await fetch(`https://docs.google.com/forms/d/e/${FORM}/formResponse`,{method:'POST',mode:'no-cors',body:params()});
+    $('doneT').textContent=`${nm.value.trim()}님의 기도가 전해졌어요`;
+    store.set('pp_pr','');go(5);document.querySelector('[data-s="5"]').classList.add('lit');
+  }catch(e){
+    const p=params();p.set('usp','pp_url');
+    gf.href=`https://docs.google.com/forms/d/e/${FORM}/viewform?${p.toString()}`;
+    go(6);
+  }
+}
+
+const sn=$('snow');let h='';
+for(let k=0;k<14;k++)h+=`<b style="left:${Math.random()*100}%;top:${Math.random()*100}%;width:${20+Math.random()*50}px;height:${20+Math.random()*50}px"></b>`;
+for(let k=0;k<70;k++){const z=1.5+Math.random()*3.5;h+=`<i style="left:${Math.random()*100}%;width:${z}px;height:${z}px;opacity:${.35+Math.random()*.6};--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(7+Math.random()*10).toFixed(1)}s;animation-delay:-${(Math.random()*15).toFixed(1)}s"></i>`}
+sn.innerHTML=h;
+go(0);
+}
+</script>
+</body>
+</html>
