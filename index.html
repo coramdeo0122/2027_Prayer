@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>믿음의 한 줄 기도문 2027</title>
+<meta name="description" content="하나님과 통하는 청년의 신앙 고백!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="믿음의 한 줄 기도문 2027">
+<meta property="og:description" content="하나님과 통하는 청년의 신앙 고백!">
+<meta property="og:url" content="https://coramdeo0122.github.io/2027_Prayer/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -122,15 +127,15 @@ button:focus-visible,.inp:focus-visible,a:focus-visible{outline:3px solid var(--
     <h2>이름과 기수를<br>알려주세요</h2>
     <p class="sub">Please write your name and year of birth</p>
     <div class="row">
-      <div><label class="f" for="nm">이름</label><input class="inp" id="nm" autocomplete="name" placeholder="김원주" maxlength="20"></div>
-      <div><label class="f" for="yr">기수</label><input class="inp" id="yr" inputmode="numeric" placeholder="92" maxlength="2"></div>
+      <div><label class="f" for="nm">이름</label><input class="inp" id="nm" autocomplete="name" placeholder="박태성" maxlength="20"></div>
+      <div><label class="f" for="yr">기수</label><input class="inp" id="yr" inputmode="numeric" placeholder="93" maxlength="2"></div>
     </div>
-    <p class="hint">기수는 태어난 해 두 자리예요. 예) 92</p>
+    <p class="hint">예) 이름: 박태성 / 기수: 93</p>
     <p class="err" id="e1"></p>
   </section>
 
   <section class="screen" data-s="2">
-    <h2 id="t2">어느 국이세요?</h2>
+    <h2 id="t2">소속을 입력해주세요.</h2>
     <p class="sub" id="s2">Select CoramDeo department</p>
     <div class="crumb" id="crumb"></div>
     <div class="chips" id="chips"></div>
@@ -144,7 +149,7 @@ button:focus-visible,.inp:focus-visible,a:focus-visible{outline:3px solid var(--
   </section>
 
   <section class="screen" data-s="4">
-    <h2>이대로 보낼까요?</h2>
+    <h2>믿음의 한 줄 기도문 2027</h2>
     <p class="sub">내용을 누르면 다시 고칠 수 있어요</p>
     <dl class="review">
       <div data-go="1"><dt>이름 / 기수</dt><dd id="rv1"></dd></div>
@@ -175,13 +180,9 @@ button:focus-visible,.inp:focus-visible,a:focus-visible{outline:3px solid var(--
     <h2 id="doneT">믿음의 고백<br>전달완료!</h2>
   </section>
 
-  <section class="screen done" data-s="6">
-    <h2>마지막 한 번만 눌러주세요</h2>
-    <p class="sub">이 화면에서는 바로 보낼 수 없어서, 적은 내용이 채워진 구글폼을 열어드려요. 열린 화면 맨 아래 <b>제출</b>을 누르면 끝이에요.</p>
-  </section>
 </div>
 
-<div class="foot"><div class="in"><button class="btn" id="next">시작하기</button><a class="btn" id="gf" target="_blank" rel="noopener" style="display:none">구글폼에서 제출하기 ↗</a></div></div>
+<div class="foot"><div class="in"><button class="btn" id="next">시작하기</button></div></div>
 
 <script>
 {
@@ -199,7 +200,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let st={s:0,kuk:null,grp:null,sun:null,val:''};
 let lvl=0;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const nm=$('nm'),yr=$('yr'),pr=$('pr'),next=$('next'),gf=$('gf');
+const nm=$('nm'),yr=$('yr'),pr=$('pr'),next=$('next');
 nm.value=store.get('pp_nm')||'';yr.value=store.get('pp_yr')||'';
 try{const g=JSON.parse(store.get('pp_grp27')||'null');if(g){st.kuk=g.kuk;st.grp=g.grp;st.sun=g.sun;st.val=g.val;lvl=g.lvl}}catch(e){}
 
@@ -207,13 +208,13 @@ function chip(label,sub,sel,cls){return `<button class="chip ${cls||''} ${sel?'s
 function renderChips(){
   const c=$('chips'),cr=$('crumb');
   if(lvl===0){
-    $('t2').textContent='어느 국이세요?';$('s2').textContent='Select CoramDeo department';cr.innerHTML='';
-    c.innerHTML=D.map(([k,gs])=>chip(k,gs.length+'개 그룹',st.kuk===k)).join('')+chip('신혼부부국','',st.val==='신혼부부국','wide')+chip('기타','',st.val==='기타','wide');
+    $('t2').textContent='소속을 입력해주세요.';$('s2').textContent='Select CoramDeo department';cr.innerHTML='';
+    c.innerHTML=D.map(([k,gs])=>chip(k,'',st.kuk===k)).join('')+chip('신혼부부국','',st.val==='신혼부부국')+chip('기타','',st.val==='기타','wide');
   }else if(lvl===1){
     const gs=D.find(d=>d[0]===st.kuk)[1];
     $('t2').textContent='어느 그룹이세요?';$('s2').textContent='Select your group';
     cr.innerHTML=`<span>${esc(st.kuk)}</span>`;
-    c.innerHTML=gs.map(([g,ss])=>chip(g+'그룹',ss.length+'개 순',st.grp===g)).join('');
+    c.innerHTML=gs.map(([g,ss])=>chip(g+'그룹','',st.grp===g)).join('');
   }else{
     const ss=D.find(d=>d[0]===st.kuk)[1].find(g=>g[0]===st.grp)[1];
     $('t2').textContent='어느 순이세요?';$('s2').textContent='Select your small group';
@@ -239,7 +240,6 @@ function go(n){
   $('back').hidden=(n===0||n>=5);
   $('bar').style.width=(n>=5?100:n*25)+'%';
   $('stepn').textContent=n>=1&&n<=4?`${Math.min(n,3)}/3`:'';
-  gf.style.display=n===6?'flex':'none';next.style.display=n===6?'none':'flex';
   next.disabled=false;
   if(n===0)next.textContent='시작하기';
   if(n===1){next.textContent='다음';setTimeout(()=>{if(!nm.value)nm.focus()},350)}
@@ -259,7 +259,7 @@ next.addEventListener('click',async()=>{
   if(s===0)return go(1);
   if(s===1){
     if(!nm.value.trim()){$('e1').textContent='이름을 적어주세요';nm.focus();return}
-    if(yr.value.trim().length!==2){$('e1').textContent='기수는 숫자 두 자리로 적어주세요 (예: 92)';yr.focus();return}
+    if(yr.value.trim().length!==2){$('e1').textContent='기수는 숫자 두 자리로 적어주세요 (예: 93)';yr.focus();return}
     $('e1').textContent='';store.set('pp_nm',nm.value.trim());store.set('pp_yr',yr.value.trim());
     lvl=st.val?(st.kuk?2:0):0;return go(2);
   }
@@ -284,9 +284,8 @@ async function send(){
     await fetch(`https://docs.google.com/forms/d/e/${FORM}/formResponse`,{method:'POST',mode:'no-cors',body:params()});
     store.set('pp_pr','');go(5);document.querySelector('[data-s="5"]').classList.add('lit');
   }catch(e){
-    const p=params();p.set('usp','pp_url');
-    gf.href=`https://docs.google.com/forms/d/e/${FORM}/viewform?${p.toString()}`;
-    go(6);
+    next.disabled=false;next.textContent='기도 보내기';
+    $('e4').textContent='전송하지 못했어요. 인터넷 연결을 확인하고 다시 눌러주세요.';
   }
 }
 
