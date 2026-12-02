@@ -66,6 +66,10 @@ label.f{display:block;font-size:14px;font-weight:500;margin:0 0 8px;color:var(--
 .chip:active{transform:scale(.97)}
 .chip.sel{border-color:var(--cream);background:rgba(255,241,191,.16);box-shadow:0 0 18px rgba(255,197,107,.25)}
 .chip.wide{grid-column:1/-1}
+.sel-wrap{margin-bottom:16px}.sel-wrap[hidden]{display:none}
+.sel{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff1bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-color:var(--card)}
+.sel:disabled{opacity:.4;cursor:default}
+.sel option{background:#2a1711;color:#fff4dc}
 .crumb{display:inline-flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .crumb span{background:rgba(255,241,191,.14);color:var(--cream);font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;border:1px solid var(--cardb)}
 textarea.inp{min-height:180px;resize:none;font-family:"Gowun Dodum","Noto Sans KR",sans-serif;font-size:20px;line-height:1.6}
@@ -136,9 +140,19 @@ button:focus-visible,.inp:focus-visible,a:focus-visible{outline:3px solid var(--
 
   <section class="screen" data-s="2">
     <h2 id="t2">소속을 입력해주세요.</h2>
-    <p class="sub" id="s2">Select CoramDeo department</p>
-    <div class="crumb" id="crumb"></div>
-    <div class="chips" id="chips"></div>
+    <p class="sub" id="s2">Select CoramDeo department, group and small group</p>
+    <div class="sel-wrap">
+      <label class="f" for="sk">국</label>
+      <select class="inp sel" id="sk"><option value="">국을 선택해주세요</option></select>
+    </div>
+    <div class="sel-wrap" id="wg">
+      <label class="f" for="sg">그룹</label>
+      <select class="inp sel" id="sg" disabled><option value="">국을 먼저 선택해주세요</option></select>
+    </div>
+    <div class="sel-wrap" id="ws">
+      <label class="f" for="ss">순</label>
+      <select class="inp sel" id="ss" disabled><option value="">그룹을 먼저 선택해주세요</option></select>
+    </div>
   </section>
 
   <section class="screen" data-s="3">
@@ -198,40 +212,33 @@ const D=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st={s:0,kuk:null,grp:null,sun:null,val:''};
-let lvl=0;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const nm=$('nm'),yr=$('yr'),pr=$('pr'),next=$('next');
 nm.value=store.get('pp_nm')||'';yr.value=store.get('pp_yr')||'';
-try{const g=JSON.parse(store.get('pp_grp27')||'null');if(g){st.kuk=g.kuk;st.grp=g.grp;st.sun=g.sun;st.val=g.val;lvl=g.lvl}}catch(e){}
+try{const g=JSON.parse(store.get('pp_grp27')||'null');if(g){st.kuk=g.kuk;st.grp=g.grp;st.sun=g.sun;st.val=g.val}}catch(e){}
 
-function chip(label,sub,sel,cls){return `<button class="chip ${cls||''} ${sel?'sel':''}" data-v="${esc(label)}"><span>${esc(label)}</span>${sub?`<small>${esc(sub)}</small>`:''}</button>`}
-function renderChips(){
-  const c=$('chips'),cr=$('crumb');
-  if(lvl===0){
-    $('t2').textContent='소속을 입력해주세요.';$('s2').textContent='Select CoramDeo department';cr.innerHTML='';
-    c.innerHTML=D.map(([k,gs])=>chip(k,'',st.kuk===k)).join('')+chip('신혼부부국','',st.val==='신혼부부국')+chip('기타','',st.val==='기타','wide');
-  }else if(lvl===1){
-    const gs=D.find(d=>d[0]===st.kuk)[1];
-    $('t2').textContent='어느 그룹이세요?';$('s2').textContent='Select your group';
-    cr.innerHTML=`<span>${esc(st.kuk)}</span>`;
-    c.innerHTML=gs.map(([g,ss])=>chip(g+'그룹','',st.grp===g)).join('');
-  }else{
-    const ss=D.find(d=>d[0]===st.kuk)[1].find(g=>g[0]===st.grp)[1];
-    $('t2').textContent='어느 순이세요?';$('s2').textContent='Select your small group';
-    cr.innerHTML=`<span>${esc(st.kuk)}</span><span>${esc(st.grp)}그룹</span>`;
-    c.innerHTML=ss.map(s=>chip(s+'순','',st.sun===s)).join('');
-  }
+const sk=$('sk'),sg=$('sg'),ss=$('ss');
+const SOLO=['신혼부부국','기타'];
+sk.innerHTML='<option value="">국을 선택해주세요</option>'+D.map(d=>`<option>${esc(d[0])}</option>`).join('')+SOLO.map(x=>`<option>${esc(x)}</option>`).join('');
+function fillG(){const k=D.find(d=>d[0]===st.kuk);
+  sg.innerHTML='<option value="">'+(k?'그룹을 선택해주세요':'국을 먼저 선택해주세요')+'</option>'+(k?k[1].map(g=>`<option value="${esc(g[0])}">${esc(g[0])}그룹</option>`).join(''):'');
+  sg.disabled=!k;sg.value=st.grp||'';}
+function fillS(){const k=D.find(d=>d[0]===st.kuk),g=k&&k[1].find(x=>x[0]===st.grp);
+  ss.innerHTML='<option value="">'+(g?'순을 선택해주세요':'그룹을 먼저 선택해주세요')+'</option>'+(g?g[1].map(x=>`<option value="${esc(x)}">${esc(x)}순</option>`).join(''):'');
+  ss.disabled=!g;ss.value=st.sun||'';}
+function syncSel(){
+  const solo=SOLO.includes(st.val);
+  sk.value=solo?st.val:(st.kuk||'');
+  $('wg').hidden=solo;$('ws').hidden=solo;
+  fillG();fillS();
+  if(st.s===2)next.disabled=!st.val;
 }
-$('chips').addEventListener('click',e=>{
-  const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;
-  if(lvl===0){
-    if(v==='신혼부부국'||v==='기타'){st.kuk=null;st.grp=null;st.sun=null;st.val=v;saveGrp();go(3);return}
-    st.kuk=v;st.grp=null;st.sun=null;st.val='';lvl=1;
-  }else if(lvl===1){st.grp=v.replace(/그룹$/,'');st.sun=null;st.val='';lvl=2}
-  else{st.sun=v.replace(/순$/,'');st.val=`${st.kuk} ${st.grp}그룹 - ${st.sun}순`;saveGrp();renderChips();setTimeout(()=>go(3),180);return}
-  renderChips();window.scrollTo({top:0});
-});
-function saveGrp(){store.set('pp_grp27',JSON.stringify({kuk:st.kuk,grp:st.grp,sun:st.sun,val:st.val,lvl:st.kuk?2:0}))}
+sk.addEventListener('change',()=>{const v=sk.value;st.grp=null;st.sun=null;
+  if(SOLO.includes(v)){st.kuk=null;st.val=v}else{st.kuk=v||null;st.val=''}
+  saveGrp();syncSel();});
+sg.addEventListener('change',()=>{st.grp=sg.value||null;st.sun=null;st.val='';saveGrp();fillS();next.disabled=true});
+ss.addEventListener('change',()=>{st.sun=ss.value||null;st.val=st.sun?`${st.kuk} ${st.grp}그룹 - ${st.sun}순`:'';saveGrp();next.disabled=!st.val});
+function saveGrp(){store.set('pp_grp27',JSON.stringify({kuk:st.kuk,grp:st.grp,sun:st.sun,val:st.val}))}
 
 const nameVal=()=>`${nm.value.trim()} / ${yr.value.trim()}`;
 function go(n){
@@ -243,7 +250,7 @@ function go(n){
   next.disabled=false;
   if(n===0)next.textContent='시작하기';
   if(n===1){next.textContent='다음';setTimeout(()=>{if(!nm.value)nm.focus()},350)}
-  if(n===2){next.textContent='다음';if(!st.val&&lvl===0)next.disabled=true;else next.disabled=!st.val;renderChips()}
+  if(n===2){next.textContent='다음';syncSel()}
   if(n===3){next.textContent='다음';upd()}
   if(n===4){next.textContent='기도 보내기';$('rv1').textContent=nameVal();$('rv2').textContent=st.val;$('rv3').textContent=pr.value.trim();$('e4').textContent=''}
   if(n===5){next.textContent='처음으로';}
@@ -261,7 +268,7 @@ next.addEventListener('click',async()=>{
     if(!nm.value.trim()){$('e1').textContent='이름을 적어주세요';nm.focus();return}
     if(yr.value.trim().length!==2){$('e1').textContent='기수는 숫자 두 자리로 적어주세요 (예: 93)';yr.focus();return}
     $('e1').textContent='';store.set('pp_nm',nm.value.trim());store.set('pp_yr',yr.value.trim());
-    lvl=st.val?(st.kuk?2:0):0;return go(2);
+    return go(2);
   }
   if(s===2){if(st.val)go(3);return}
   if(s===3){if(pr.value.trim())go(4);return}
@@ -269,12 +276,9 @@ next.addEventListener('click',async()=>{
   if(s===5){pr.value='';store.set('pp_pr','');return go(0)}
 });
 $('back').addEventListener('click',()=>{
-  if(st.s===2&&lvl>0){lvl--;renderChips();next.disabled=!st.val;return}
-  if(st.s===3&&!st.kuk){lvl=0}
-  if(st.s===3&&st.kuk){lvl=2}
   go(Math.max(0,st.s-1));
 });
-document.querySelectorAll('.review [data-go]').forEach(d=>{d.style.cursor='pointer';d.addEventListener('click',()=>{const g=+d.dataset.go;if(g===2)lvl=0;go(g)})});
+document.querySelectorAll('.review [data-go]').forEach(d=>{d.style.cursor='pointer';d.addEventListener('click',()=>{go(+d.dataset.go)})});
 [nm,yr].forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();next.click()}}));
 
 function params(){const p=new URLSearchParams();p.append(E.name,nameVal());p.append(E.grp,st.val);p.append(E.pr,pr.value.trim());return p}
