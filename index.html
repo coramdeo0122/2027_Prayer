@@ -173,7 +173,7 @@ nm.value=store.get('pp_nm')||'';yr.value=store.get('pp_yr')||'';
 try{const g=JSON.parse(store.get('pp_grp27')||'null');if(g){st.kuk=g.kuk;st.grp=g.grp;st.sun=g.sun;st.val=g.val}}catch(e){}
 
 const sk=$('sk'),sg=$('sg'),ss=$('ss');
-const SOLO=['신혼부부국','기타'];
+const SOLO=['디딤국','기타'];
 sk.innerHTML='<option value="">국을 선택해주세요</option>'+D.map(d=>`<option>${esc(d[0])}</option>`).join('')+SOLO.map(x=>`<option>${esc(x)}</option>`).join('');
 function fillG(){const k=D.find(d=>d[0]===st.kuk);
   sg.innerHTML='<option value="">'+(k?'그룹을 선택해주세요':'국을 먼저 선택해주세요')+'</option>'+(k?k[1].map(g=>`<option value="${esc(g[0])}">${esc(g[0])}그룹</option>`).join(''):'');
